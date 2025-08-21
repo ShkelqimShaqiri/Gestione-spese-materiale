@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestione Spese Edili</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📊 Gestione Spese Materiale EdilKimi</h1>
+  </header>
+
+  <main>
+    <!-- FORM INSERIMENTO -->
+    <section>
+      <h2>Aggiungi spesa</h2>
+      <form id="expenseForm">
+        <input type="text" id="descrizione" placeholder="Descrizione materiale" required>
+        <input type="text" id="unita" placeholder="Unità (es. sacchi, pezzi, litri)" required>
+        <input type="number" id="importo" placeholder="Importo totale (€)" required>
+        <input type="date" id="data" required>
+        <button type="submit">➕ Aggiungi</button>
+      </form>
+    </section>
+
+    <!-- RIEPILOGO -->
+    <section>
+      <h2>Riepilogo</h2>
+      <p><strong>Oggi:</strong> € <span id="totGiorno">0</span></p>
+      <p><strong>Questa settimana:</strong> € <span id="totSettimana">0</span></p>
+      <p><strong>Questo mese:</strong> € <span id="totMese">0</span></p>
+    </section>
+
+    <!-- LISTA SPESE -->
+    <section>
+      <h2>Storico spese</h2>
+      <ul id="listaSpese"></ul>
+      <button id="exportPDF">📄 Esporta in PDF</button>
+      <button id="clearSpese" style="background:#d9534f; color:white;">🗑️ Cancella tutto</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Gestione Spese EdiliKimi</p>
+  </footer>
+
+  <!-- Libreria jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    window.jsPDF = window.jspdf.jsPDF; // Fix per usare jsPDF
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
